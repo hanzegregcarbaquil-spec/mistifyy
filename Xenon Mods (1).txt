@@ -1,0 +1,1051 @@
+local SecurityCheck = function()
+    local BadNames = {"SimpleSpy", "Hydroxide", "RemoteSpy", "Spy", "Explorer", "SaveInstance", "Dex", "V.G Hub"}
+    for _, v in pairs(game:GetService("CoreGui"):GetChildren()) do
+        for _, name in pairs(BadNames) do
+            if v.Name:find(name) or v:FindFirstChild(name) then
+                pcall(function() v:Destroy() end)
+                game.Players.LocalPlayer:Kick("MADE BY MATT: Remote Spy Detected")
+            end
+        end
+    end
+    local test = Instance.new("RemoteEvent")
+    pcall(function()
+        if ishooked and (ishooked(test.FireServer) or ishooked(game.IsA) or ishooked(game.HttpGet)) then
+            game.Players.LocalPlayer:Kick("MADE BY MATT: Hook Detected")
+        end
+    end)
+    test:Destroy()
+end
+SecurityCheck()
+task.spawn(function()
+    while task.wait(0.3) do SecurityCheck() end
+end)
+
+local function StartLoading()
+    local CoreGui = game:GetService("CoreGui")
+    local TS = game:GetService("TweenService")
+    local ScreenGui = Instance.new("ScreenGui", CoreGui)
+    ScreenGui.DisplayOrder = 999
+    ScreenGui.IgnoreGuiInset = true
+    local Blur = Instance.new("BlurEffect", game:GetService("Lighting"))
+    Blur.Size = 0
+    TS:Create(Blur, TweenInfo.new(1), {Size = 24}):Play()
+    local MainFrame = Instance.new("Frame", ScreenGui)
+    MainFrame.Size = UDim2.new(1, 0, 1, 0)
+    MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 12)
+    MainFrame.BackgroundTransparency = 1
+    MainFrame.BorderSizePixel = 0
+    local ImageLabel = Instance.new("ImageLabel", MainFrame)
+    ImageLabel.Size = UDim2.new(0, 0, 0, 0)
+    ImageLabel.Position = UDim2.new(0.5, 0, 0.45, 0)
+    ImageLabel.AnchorPoint = Vector2.new(0.5, 0.5)
+    ImageLabel.BackgroundTransparency = 1
+    ImageLabel.Image = "rbxassetid://134219212404343"
+    ImageLabel.ImageTransparency = 1
+    local LoadText = Instance.new("TextLabel", MainFrame)
+    LoadText.Size = UDim2.new(0, 400, 0, 50)
+    LoadText.Position = UDim2.new(0.5, 0, 0.75, 0)
+    LoadText.AnchorPoint = Vector2.new(0.5, 0.5)
+    LoadText.BackgroundTransparency = 1
+    LoadText.Text = "MADE BY MATT"
+    LoadText.TextColor3 = Color3.fromRGB(0, 170, 255)
+    LoadText.Font = Enum.Font.GothamBold
+    LoadText.TextSize = 28
+    LoadText.TextTransparency = 1
+    TS:Create(MainFrame, TweenInfo.new(0.8), {BackgroundTransparency = 0.2}):Play()
+    local popInfo = TweenInfo.new(1.2, Enum.EasingStyle.Elastic, Enum.EasingDirection.Out)
+    TS:Create(ImageLabel, popInfo, {Size = UDim2.new(0, 300, 0, 300), ImageTransparency = 0}):Play()
+    TS:Create(LoadText, TweenInfo.new(1), {TextTransparency = 0}):Play()
+    task.spawn(function()
+        while ScreenGui.Parent do
+            ImageLabel.Rotation = math.sin(tick() * 2) * 5
+            LoadText.TextColor3 = Color3.fromHSV(0.55 + (math.sin(tick()) * 0.05), 0.8, 1)
+            local dots = string.rep(".", math.floor(tick() % 4))
+            LoadText.Text = "LOADING SYSTEM" .. dots
+            task.wait()
+        end
+    end)
+    task.wait(4.5)
+    TS:Create(Blur, TweenInfo.new(1), {Size = 0}):Play()
+    TS:Create(ImageLabel, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.In), {Size = UDim2.new(0,0,0,0), ImageTransparency = 1}):Play()
+    TS:Create(LoadText, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+    local finalFade = TS:Create(MainFrame, TweenInfo.new(1), {BackgroundTransparency = 1})
+    finalFade:Play()
+    finalFade.Completed:Wait()
+    Blur:Destroy()
+    ScreenGui:Destroy()
+end
+StartLoading()
+
+local Library = loadstring(game:HttpGet("https://pastefy.app/gbowm4Tn/raw"))()
+local Window = Library:NewWindow({
+    Title = "Xenon Mods",
+    Description = "Diesel n steel 2.0",
+    Icon = "rbxassetid://134219212404343",
+    Logo = "rbxassetid://81111464529991"
+})
+
+local MainTab = Window:T("Main")
+local VisualsTab = Window:T("Visuals")
+local TeleportTab = Window:T("Teleport")
+local TrollerTab = Window:T("Troller")
+local JeepneyTab = Window:T("Jeepney")
+local ShopTab = Window:T("Shop")
+local MiscTab = Window:T("Misc")
+local MusicTab = Window:T("Music")
+local SettingsTab = Window:T("Settings")
+
+local AutoSection = MainTab:AddSection("Auto")
+local ManualSection = MainTab:AddSection("Manual Method")
+local ESPSection = VisualsTab:AddSection("ESP")
+local ExpFarmSection = TeleportTab:AddSection("Exp Farm")
+local TeleportPointsSection = TeleportTab:AddSection("Terminals & Drops")
+local CPCSection = JeepneyTab:AddSection("CPC Application")
+local JeepFeaturesSection = JeepneyTab:AddSection("Jeep Features")
+local ShopSection = ShopTab:AddSection("Shop")
+local DeductSection = MiscTab:AddSection("Deduct")
+local FreeCamSection = MiscTab:AddSection("Free Cam")
+local MusicSelectionSection = MusicTab:AddSection("Musics")
+local MusicControlsSection = MusicTab:AddSection("Controls")
+local FlingSection = TrollerTab:AddSection("Fling")
+local SafetySection = SettingsTab:AddSection("Safety Features")
+local ServerSection = SettingsTab:AddSection("Server Management")
+local UserInfoSection = SettingsTab:AddSection("User Info")
+
+local Player = game:GetService("Players").LocalPlayer
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local playerGui = Player:WaitForChild("PlayerGui")
+local CatNet = ReplicatedStorage:WaitForChild("CatNet", 9e9):WaitForChild("Cat", 9e9)
+local Remotes = ReplicatedStorage:WaitForChild("Remotes", 9e9)
+
+local playerEspEnabled = false
+local jeepEspEnabled = false
+local espObjects = {}
+local isSending = false
+local selectedTargetName = ""
+local cashAmountInput = 1000
+local expHookEnabled = false
+local expBoostValue = 1950
+local isCashSpamActive = false
+local boostAmountValue = "900"
+local selectedFood = "Hotdog"
+local selectedJeep = "Milwaukee Motor Sport 11 Seater"
+local selectedTool = "Diesel can"
+local autoLeaveEnabled = true
+local cashTask
+local deductAmount = 200
+local autoTakeEnabled = false
+local jeepBoostPower = 25
+local flingEnabled = false
+local flingAll = false
+local flingTarget = ""
+local flingOrigPos = nil
+local bV, bAV
+
+local function getPlayerNames()
+    local names = {}
+    for _, p in ipairs(game.Players:GetPlayers()) do
+        if p ~= Player then
+            table.insert(names, p.Name)
+        end
+    end
+    return names
+end
+
+local function CreateESP(target, name, color)
+    if espObjects[target] then return end
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "XenonESP"
+    billboard.AlwaysOnTop = true
+    billboard.Size = UDim2.new(0, 200, 0, 50)
+    billboard.Adornee = target:IsA("Model") and (target.PrimaryPart or target:FindFirstChildWhichIsA("BasePart")) or target
+    billboard.Parent = game:GetService("CoreGui")
+    local label = Instance.new("TextLabel")
+    label.Parent = billboard
+    label.BackgroundTransparency = 1
+    label.Size = UDim2.new(1, 0, 1, 0)
+    label.Text = name
+    label.TextColor3 = color
+    label.TextStrokeTransparency = 0
+    label.Font = Enum.Font.GothamBold
+    label.TextSize = 14
+    espObjects[target] = billboard
+    task.spawn(function()
+        while billboard and billboard.Parent do
+            local char = Player.Character
+            if char and char:FindFirstChild("HumanoidRootPart") and billboard.Adornee then
+                local dist = math.floor((char.HumanoidRootPart.Position - billboard.Adornee.Position).Magnitude)
+                label.Text = name .. " [" .. dist .. "m]"
+            end
+            task.wait(0.1)
+        end
+    end)
+end
+
+local function RemoveESP(target)
+    if espObjects[target] then
+        espObjects[target]:Destroy()
+        espObjects[target] = nil
+    end
+end
+
+local function UpdateESP()
+    for obj, _ in pairs(espObjects) do RemoveESP(obj) end
+    if playerEspEnabled then
+        for _, p in ipairs(game.Players:GetPlayers()) do
+            if p ~= Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                CreateESP(p.Character.HumanoidRootPart, p.Name, Color3.fromRGB(255, 255, 255))
+            end
+        end
+    end
+    if jeepEspEnabled then
+        local jeepFolder = workspace:FindFirstChild("Jeepnies")
+        if jeepFolder then
+            for _, j in ipairs(jeepFolder:GetChildren()) do
+                if j:IsA("Model") then
+                    CreateESP(j, "Jeepney", Color3.fromRGB(0, 255, 150))
+                end
+            end
+        end
+    end
+end
+
+ESPSection:AddToggle({
+    Title = "Player ESP",
+    Default = false,
+    Callback = function(v)
+        playerEspEnabled = v
+        UpdateESP()
+    end
+})
+
+ESPSection:AddToggle({
+    Title = "Jeep ESP",
+    Default = false,
+    Callback = function(v)
+        jeepEspEnabled = v
+        UpdateESP()
+    end
+})
+
+game.Players.PlayerAdded:Connect(function(p) 
+    if playerEspEnabled then UpdateESP() end 
+    if autoLeaveEnabled then
+        if p:GetRankInGroup(0) >= 200 or p.Name:lower():find("admin") or p.Name:lower():find("mod") then
+            Player:Kick("MADE BY MATT: Admin/Staff Joined (" .. p.Name .. ")")
+        end
+    end
+end)
+
+game.Players.PlayerRemoving:Connect(function(p) 
+    if p.Character then RemoveESP(p.Character.HumanoidRootPart) end 
+end)
+
+UserInfoSection:AddParagraph({Title = "Username:", Content = Player.Name})
+UserInfoSection:AddParagraph({Title = "User ID:", Content = tostring(Player.UserId)})
+UserInfoSection:AddParagraph({Title = "Account Age:", Content = Player.AccountAge .. " days"})
+
+SafetySection:AddToggle({
+    Title = "Auto Leave (Admin Join)",
+    Default = true,
+    Callback = function(v) autoLeaveEnabled = v end
+})
+
+SafetySection:AddToggle({
+    Title = "Anti-Lag (FPS Boost)",
+    Default = false,
+    Callback = function(v)
+        if v then
+            settings().Rendering.QualityLevel = 1
+            Lighting.GlobalShadows = false
+            Lighting.FogEnd = 9e9
+            for _, desc in pairs(game:GetDescendants()) do
+                if desc:IsA("Part") or desc:IsA("UnionOperation") or desc:IsA("MeshPart") or desc:IsA("CornerWedgePart") or desc:IsA("TrussPart") then
+                    desc.Material = Enum.Material.Plastic
+                    desc.Reflectance = 0
+                elseif desc:IsA("Decal") or desc:IsA("Texture") then
+                    desc.Transparency = 1
+                elseif desc:IsA("ParticleEmitter") or desc:IsA("Trail") then
+                    desc.Enabled = false
+                end
+            end
+        else
+            Lighting.GlobalShadows = true
+            for _, desc in pairs(game:GetDescendants()) do
+                if desc:IsA("Decal") or desc:IsA("Texture") then
+                    desc.Transparency = 0
+                elseif desc:IsA("ParticleEmitter") or desc:IsA("Trail") then
+                    desc.Enabled = true
+                end
+            end
+        end
+    end
+})
+
+ServerSection:AddButton({
+    Title = "Rejoin Server",
+    Callback = function()
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, Player)
+    end
+})
+
+ServerSection:AddButton({
+    Title = "Server Hop (Random)",
+    Callback = function()
+        local Servers = HttpService:JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100"))
+        for _, s in pairs(Servers.data) do
+            if s.playing < s.maxPlayers and s.id ~= game.JobId then
+                TeleportService:TeleportToPlaceInstance(game.PlaceId, s.id, Player)
+                break
+            end
+        end
+    end
+})
+
+CPCSection:AddButton({
+    Title = "CPC (Guiguinto - Bulakan)",
+    Callback = function()
+        Remotes:WaitForChild("ApplyForCPC", 9e9):FireServer({["Route"] = "Guiguinto - Bulakan"})
+    end
+})
+
+CPCSection:AddButton({
+    Title = "CPC (Malolos - Bulakan)",
+    Callback = function()
+        Remotes:WaitForChild("ApplyForCPC", 9e9):FireServer({["Route"] = "Malolos - Bulakan"})
+    end
+})
+
+CPCSection:AddButton({
+    Title = "CPC (Balagtas - Bulakan)",
+    Callback = function()
+        Remotes:WaitForChild("ApplyForCPC", 9e9):FireServer({["Route"] = "Balagtas - Bulakan"})
+    end
+})
+
+local PlayerDropdown = AutoSection:AddDropdown({
+    Title = "Select Player",
+    Values = getPlayerNames(),
+    Default = "",
+    Multi = false,
+    Callback = function(v)
+        selectedTargetName = v
+    end
+})
+
+AutoSection:AddButton({
+    Title = "Refresh Player List",
+    Callback = function()
+        PlayerDropdown:Refresh(getPlayerNames(), true)
+    end
+})
+
+AutoSection:AddInput({
+    Title = "Cash Amount",
+    PlaceHolder = "Enter amount",
+    Default = "1000",
+    Callback = function(value)
+        local num = tonumber(value)
+        if num and num > 0 then cashAmountInput = num end
+    end
+})
+
+AutoSection:AddToggle({
+    Title = "send cash limit 50k", 
+    Default = false,
+    Callback = function(Value)
+        isSending = Value
+        if isSending then
+            task.spawn(function()
+                while isSending do
+                    local targetPlayer = Players:FindFirstChild(selectedTargetName)
+                    if targetPlayer then
+                        pcall(function()
+                            local args = {
+                                [1] = {
+                                    [1] = {
+                                        [1] = "3",
+                                        [2] = "SendCash",
+                                        [3] = {
+                                            ["Value"] = cashAmountInput,
+                                            ["OtherPlayer"] = targetPlayer,
+                                            ["Password"] = 828782929
+                                        }
+                                    }
+                                }
+                            }
+                            CatNet:FireServer(unpack(args))
+                        end)
+                    end
+                    task.wait()
+                end
+            end)
+        end
+    end
+})
+
+local MusicController = {
+    currentSound = nil,
+    volume = 10,
+    loop = false,
+    isPaused = false,
+}
+
+function MusicController:Play(assetId)
+    if self.currentSound then
+        pcall(function() self.currentSound:Stop() self.currentSound:Destroy() end)
+    end
+    local sound = Instance.new("Sound")
+    sound.SoundId = "rbxassetid://" .. assetId
+    sound.Volume = self.volume
+    sound.Looped = self.loop
+    sound.Parent = game:GetService("SoundService")
+    sound:Play()
+    self.currentSound = sound
+    self.isPaused = false
+end
+
+function MusicController:Stop()
+    if self.currentSound then
+        pcall(function() self.currentSound:Stop() self.currentSound:Destroy() end)
+        self.currentSound = nil
+        self.isPaused = false
+    end
+end
+
+function MusicController:Pause()
+    if self.currentSound and not self.isPaused then
+        pcall(function() self.currentSound:Pause() self.isPaused = true end)
+    end
+end
+
+function MusicController:Resume()
+    if self.currentSound and self.isPaused then
+        pcall(function() self.currentSound:Play() self.isPaused = false end)
+    end
+end
+
+function MusicController:SetVolume(newVolume)
+    self.volume = newVolume
+    if self.currentSound then pcall(function() self.currentSound.Volume = newVolume end) end
+end
+
+function MusicController:SetLoop(shouldLoop)
+    self.loop = shouldLoop
+    if self.currentSound then pcall(function() self.currentSound.Looped = shouldLoop end) end
+end
+
+local mt = getrawmetatable(game)
+local oldNamecall = mt.__namecall
+setreadonly(mt, false)
+mt.__namecall = function(self, ...)
+    local args, method = {...}, getnamecallmethod()
+    if (method == "FireServer" or method == "InvokeServer") and self.Name == "UnloadPassenger" then
+        if expHookEnabled then
+            for i = 1, expBoostValue do 
+                oldNamecall(self, unpack(args)) 
+            end
+            return oldNamecall(self, unpack(args))
+        end
+    end
+    return oldNamecall(self, ...)
+end
+
+ExpFarmSection:AddDropdown({
+    Title = "EXP BOOST AMOUNT",
+    Values = {"500", "800", "1000", "1500", "1700", "1950", "2000", "2500", "3000"," 4000","4500","5000"},
+    Default = "1950",
+    Multi = false,
+    Callback = function(v) expBoostValue = tonumber(v) end
+})
+
+ExpFarmSection:AddToggle({
+    Title = "Enable Exp Farm",
+    Default = false,
+    Callback = function(v) expHookEnabled = v end,
+})
+
+AutoSection:AddToggle({
+    Title = "Auto Farm KM",
+    Default = false,
+    Callback = function(state)
+        task.spawn(function()
+            while state do
+                local char = Player.Character
+                local hum = char and char:FindFirstChild("Humanoid")
+                if hum and hum.SeatPart then
+                    local car = hum.SeatPart.Parent
+                    local body = car:FindFirstChild("Body")
+                    local weight = body and body:FindFirstChild("#Weight")
+                    if weight then
+                        car.PrimaryPart = weight
+                        weight.Velocity = weight.CFrame.LookVector * 550
+                        weight.RotVelocity = Vector3.new(0, 0, 0)
+                    end
+                end
+                task.wait(0.1)
+            end
+        end)
+    end
+})
+
+ManualSection:AddDropdown({
+    Title = "BOOST AMOUNT",
+    Values = {"900", "1000", "1300", "2000"},
+    Default = "900",
+    Multi = false,
+    Callback = function(v) boostAmountValue = v end
+})
+
+ManualSection:AddToggle({
+    Title = "Manual Cash",
+    Default = false,
+    Callback = function(state)
+        isCashSpamActive = state
+        if isCashSpamActive then
+            cashTask = task.spawn(function()
+                while isCashSpamActive do
+                    local loopCount = tonumber(boostAmountValue) or 900
+                    for _ = 1, loopCount do
+                        local args = {
+                            [1] = {
+                                [1] = {
+                                    [1] = "3",
+                                    [2] = "RecieveCash",
+                                    [3] = {["Value"] = 100, ["Main"] = true, ["Password"] = 379561105}
+                                }
+                            }
+                        }
+                        pcall(function() CatNet:FireServer(unpack(args)) end)
+                    end
+                    task.wait(0.5)
+                end
+            end)
+        else
+            if cashTask then task.cancel(cashTask) cashTask = nil end
+        end
+    end
+}) 
+
+local function clickButton(obj)
+    if getconnections then
+        for _, conn in pairs(getconnections(obj.MouseButton1Click)) do conn:Fire() end
+        for _, conn in pairs(getconnections(obj.Activated)) do conn:Fire() end
+    end
+end
+
+local function clickAllTake()
+    for _, obj in pairs(playerGui:GetDescendants()) do
+        if (obj:IsA("TextButton") or obj:IsA("ImageButton")) and obj.Name == "Take" and obj.Visible and obj.Active and obj.Parent then
+            clickButton(obj)
+        end
+    end
+end
+
+local function clickFiftyButton()
+    for _, obj in pairs(playerGui:GetDescendants()) do
+        if (obj:IsA("TextButton") or obj:IsA("ImageButton")) and obj.Name == "50" and obj.Visible and obj.Active and obj.Parent then
+            clickButton(obj)
+        end
+    end
+end
+
+local function clickAllGive()
+    for _, obj in pairs(playerGui:GetDescendants()) do
+        if (obj:IsA("TextButton") or obj:IsA("ImageButton")) and obj.Name == "Give" and obj.Visible and obj.Active and obj.Parent then
+            clickButton(obj)
+        end
+    end
+end
+
+task.spawn(function()
+    while true do
+        if autoTakeEnabled then
+            clickAllTake()
+            task.wait(0.1)
+            for i = 1, 5 do clickFiftyButton() task.wait(0.01) end
+            task.wait(0.1)
+            clickAllGive()
+        end
+        task.wait(0.5)
+    end
+end)
+
+UserInputService.InputBegan:Connect(function(input, gpe)
+    if not gpe and input.KeyCode == Enum.KeyCode.E then autoTakeEnabled = not autoTakeEnabled end
+end)
+
+ManualSection:AddToggle({
+    Title = "Auto Take",
+    Default = false,
+    Callback = function(state) autoTakeEnabled = state end
+})
+
+DeductSection:AddInput({
+    Title = "Amount",
+    Default = "200",
+    Callback = function(value) 
+        local num = tonumber(value) 
+        if num and num >= 0 then deductAmount = num end 
+    end
+})
+
+DeductSection:AddButton({
+    Title = "Deduct Cash",
+    Callback = function()
+        pcall(function()
+            local targetPV
+            local jeepFolder = workspace:FindFirstChild("Jeepnies")
+            if jeepFolder then
+                for _, jeep in ipairs(jeepFolder:GetChildren()) do
+                    targetPV = jeep:FindFirstChild("PassengerValues")
+                    if targetPV then break end
+                end
+            end
+            if targetPV then
+                CatNet:FireServer({
+                    {
+                        "3",
+                        "DeductCash",
+                        {
+                            ["PassengerValues"] = targetPV,
+                            ["Password"] = 762609549,
+                            ["Value"] = deductAmount
+                        }
+                    }
+                })
+            end
+        end)
+    end
+})
+
+DeductSection:AddButton({
+    Title = "Deduct Exp",
+    Callback = function()
+        pcall(function()
+            local targetPV
+            local jeepFolder = workspace:FindFirstChild("Jeepnies")
+            if jeepFolder then
+                for _, jeep in ipairs(jeepFolder:GetChildren()) do
+                    targetPV = jeep:FindFirstChild("PassengerValues")
+                    if targetPV then break end
+                end
+            end
+            if targetPV then
+                CatNet:FireServer({
+                    {
+                        "3",
+                        "DeductExp",
+                        {
+                            ["PassengerValues"] = targetPV,
+                            ["Password"] = 762609549,
+                            ["Value"] = deductAmount
+                        }
+                    }
+                })
+            end
+        end)
+    end
+})
+
+ShopSection:AddDropdown({
+    Title = "Select Food",
+    Values = {"Hotdog", "Isaw", "Bloxy Cola", "Chips 1", "Chips 3", "Chocolate Bar 1", "Bread", "Fishball"},
+    Default = "Hotdog",
+    Multi = false,
+    Callback = function(v) selectedFood = v end
+})
+
+ShopSection:AddButton({
+    Title = "Buy Selected Food",
+    Callback = function() 
+        ReplicatedStorage.Remotes.BuyFood:InvokeServer({ Password = 333386978, FoodName = selectedFood }) 
+    end
+})
+
+ShopSection:AddDropdown({
+    Title = "Select Jeepney",
+    Values = {"Milwaukee Motor Sport 11 Seater", "Morales 10 Seater", "DF Devera Long Model", "Sarao Custombuilt Model 2"},
+    Default = "Milwaukee Motor Sport 11 Seater",
+    Multi = false,
+    Callback = function(v) selectedJeep = v end
+})
+
+ShopSection:AddButton({
+    Title = "Buy Selected Jeepney",
+    Callback = function() 
+        local args = {
+            [1] = {
+                [1] = {
+                    [1] = "3",
+                    [2] = "BuyJeepney",
+                    [3] = {
+                        ["JeepneyName"] = selectedJeep,
+                        ["Password"] = 873479336
+                    }
+                }
+            }
+        }
+        pcall(function() CatNet:FireServer(unpack(args)) end)
+    end
+})
+
+ShopSection:AddDropdown({
+    Title = "Select Tool",
+    Values = {"Diesel can", "Rope", "Wrench", "Metal pipe", "Baseball bat", "Hammer", "Coolant Can", "Engine Oil Can"},
+    Default = "Diesel can",
+    Multi = false,
+    Callback = function(v) selectedTool = v end
+})
+
+ShopSection:AddButton({
+    Title = "Buy Selected Tool",
+    Callback = function()
+        pcall(function()
+            ReplicatedStorage.Remotes.BuyTool:InvokeServer({Password = 416817878, ToolName = selectedTool})
+        end)
+    end
+})
+
+JeepFeaturesSection:AddSlider({
+    Title = "Boost Intensity",
+    Min = 5,
+    Max = 200,
+    Increment = 5,
+    Default = 25,
+    Callback = function(v) jeepBoostPower = v end
+})
+
+JeepFeaturesSection:AddButton({
+    Title = "Apply Jeep Boost",
+    Callback = function()
+        local char = Player.Character
+        local hum = char and char:FindFirstChild("Humanoid")
+        if hum and hum.SeatPart then
+            local weight = hum.SeatPart.Parent:FindFirstChild("Body"):FindFirstChild("#Weight")
+            if weight then
+                hum.SeatPart.Parent.PrimaryPart = weight
+                weight.Velocity = weight.Velocity + (weight.CFrame.LookVector * jeepBoostPower)
+            end
+        end
+    end
+})
+
+JeepFeaturesSection:AddButton({
+    Title = "Spawn NPC Jeepney",
+    Callback = function()
+        ReplicatedStorage.Remotes.SpawnOperatorNPCJeepney:FireServer({
+            UnitName = "Unit 7 (222)",
+            JeepneyName = "Sarao Custombuilt Model 2",
+            OperatorNpc = workspace.Map.Misc.Operators["Mang Juan"],
+        })
+    end
+})
+
+local teleportPoints = {
+    ["Malolos Load"]   = {"Map","Misc","TerminalParts","Malolos - Bulakan","ToMalolosTerminalLoadPoint"},
+    ["Bulakan Load"]   = {"Map","Misc","TerminalParts","Malolos - Bulakan","ToBulakanTerminalLoadPoint"},
+    ["Guiguinto Load"] = {"Map","Misc","TerminalParts","Guiguinto - Bulakan","ToGuiguintoTerminalLoadPoint"},
+    ["Balagtas Load"]  = {"Map","Misc","TerminalParts","Balagtas - Bulakan","ToBalagtasTerminalLoadPoint"},
+    ["Malolos Drop"]   = {"Map","Misc","PassengerSpawnPoints","Malolos - Bulakan","MalolosTerminalDropPoint"},
+    ["Bulakan Drop"]   = {"Map","Misc","PassengerSpawnPoints","Malolos - Bulakan","BulakanTerminalDropPoint"},
+    ["Guiguinto Drop"] = {"Map","Misc","PassengerSpawnPoints","Guiguinto - Bulakan","GuiguintoTerminalDropPoint"},
+    ["Balagtas Drop"]  = {"Map","Misc","PassengerSpawnPoints","Balagtas - Bulakan","BalagtasTerminalDropPoint"},
+}
+
+for name, path in pairs(teleportPoints) do
+    TeleportPointsSection:AddButton({
+        Title = name,
+        Callback = function()
+            local cur = workspace
+            for _, p in ipairs(path) do cur = cur:FindFirstChild(p) if not cur then return end end
+            local targetCFrame = cur.CFrame + Vector3.new(0, 5, 0)
+            local char = Player.Character
+            local hum = char and char:FindFirstChild("Humanoid")
+            if hum and hum.SeatPart then
+                local veh = hum.SeatPart.Parent
+                if veh.PrimaryPart then veh:SetPrimaryPartCFrame(targetCFrame) end
+            else
+                char:WaitForChild("HumanoidRootPart").CFrame = targetCFrame
+            end
+        end
+    })
+end
+
+local songs = {
+    {Id = 101998287760411, Name = "Pahintulot"}, {Id = 113228606989893, Name = "Palaisipan"}, 
+    {Id = 91093214600377, Name = "Pamangulo"}, {Id = 94020244189041, Name = "Panaginip"},
+    {Id = 103186131289010, Name = "Party 4 U"}, {Id = 115245691174726, Name = "Pasko Sa Pinas"}, 
+    {Id = 72274749745781, Name = "Pagsamo"}, {Id = 140617637775358, Name = "Purple Hail - Akala"},
+    {Id = 107764405399357, Name = "Purple Hail - Kwento"}, {Id = 127491860913950, Name = "Purple Hail - Para"}, 
+    {Id = 86793099693274, Name = "Puff Me Up"}, {Id = 86700413156316, Name = "Randomantic"},
+    {Id = 99019663546064, Name = "Rebound"}, {Id = 111330689779749, Name = "Rock That Body"}, 
+    {Id = 112590536755182, Name = "Sabi Ko Na Barbie Eh"}, {Id = 77165853903435, Name = "Sakin Ka Pa Rin Hahalik"},
+    {Id = 78487275982635, Name = "Salamin Salamin"}, {Id = 137700948886903, Name = "Nosi Ba Lasi"}, 
+    {Id = 137209803817738, Name = "Siguro"}, {Id = 106174792478284, Name = "Love Attack"},
+    {Id = 78426236518475, Name = "Streets"}, {Id = 120200330391730, Name = "Thank You for the Love"}, 
+    {Id = 129046939580756, Name = "The Woman Who Can't Be Moved"}, {Id = 133513122565592, Name = "Til They Take My Heart Away"},
+    {Id = 121930167781964, Name = "Titibo-Tibo"}, {Id = 138013123641752, Name = "Tingin"}, 
+    {Id = 133257180884988, Name = "Torete"}, {Id = 104348021759246, Name = "Two Times"},
+    {Id = 75880122752181, Name = "Umaasa"}, {Id = 81426811249394, Name = "Undressed"}, 
+    {Id = 109046857444579, Name = "Urong Sulong"}, {Id = 105897803731104, Name = "Wala Na Pag-ibig"},
+    {Id = 105849669299967, Name = "Walang Pag-ibig"}, {Id = 137585819014180, Name = "Yellow"},
+}
+
+for _, song in ipairs(songs) do
+    MusicSelectionSection:AddButton({Title = song.Name, Callback = function() MusicController:Play(song.Id) end})
+end
+
+MusicControlsSection:AddButton({Title = "Stop Music", Callback = function() MusicController:Stop() end})
+MusicControlsSection:AddButton({Title = "Pause Music", Callback = function() MusicController:Pause() end})
+MusicControlsSection:AddButton({Title = "Resume Music", Callback = function() MusicController:Resume() end})
+MusicControlsSection:AddSlider({Title = "Volume", Min = 10, Max = 10, Increment = 10, Default = 10, Callback = function(v) MusicController:SetVolume(v) end})
+MusicControlsSection:AddToggle({Title = "Loop Music", Default = false, Callback = function(s) MusicController:SetLoop(s) end})
+
+local function GetFlingTarget()
+    if flingAll then
+        local plys = {} 
+        for _, p in ipairs(game.Players:GetPlayers()) do 
+            if p ~= Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then 
+                table.insert(plys, p) 
+            end 
+        end
+        if #plys > 0 then
+            return plys[math.random(1, #plys)]
+        end
+    else
+        for _, p in ipairs(game.Players:GetPlayers()) do 
+            if p.Name == flingTarget then return p end 
+        end
+    end
+    return nil
+end
+
+task.spawn(function()
+    while true do
+        if flingEnabled or flingAll then
+            local target = GetFlingTarget()
+            local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
+            if target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") and hrp then
+                if not bV or not bV.Parent then 
+                    bV = Instance.new("BodyVelocity", hrp) 
+                    bV.MaxForce = Vector3.new(math.huge, math.huge, math.huge) 
+                    bV.Velocity = Vector3.new(900000, 900000, 900000) 
+                end
+                if not bAV or not bAV.Parent then 
+                    bAV = Instance.new("BodyAngularVelocity", hrp) 
+                    bAV.MaxTorque = Vector3.new(math.huge, math.huge, math.huge) 
+                    bAV.AngularVelocity = Vector3.new(0, 999999, 0) 
+                end
+                hrp.CFrame = target.Character.HumanoidRootPart.CFrame
+            else
+                if not flingAll and bV then bV:Destroy() bV = nil end
+                if not flingAll and bAV then bAV:Destroy() bAV = nil end
+            end
+        else 
+            if bV then bV:Destroy() bV = nil end 
+            if bAV then bAV:Destroy() bAV = nil end 
+        end
+        task.wait()
+    end
+end)
+
+local FlingDropdown = FlingSection:AddDropdown({
+    Title = "Select Target", 
+    Values = getPlayerNames(), 
+    Default = "", 
+    Callback = function(v) flingTarget = v end
+})
+
+FlingSection:AddButton({
+    Title = "Refresh Players", 
+    Callback = function() FlingDropdown:Refresh(getPlayerNames(), true) end
+})
+
+FlingSection:AddToggle({
+    Title = "Enable Flinger", 
+    Default = false, 
+    Callback = function(v) 
+        flingEnabled = v 
+        local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
+        if v then
+            if hrp then flingOrigPos = hrp.CFrame end
+        else 
+            if hrp then 
+                hrp.RotVelocity = Vector3.new(0,0,0) 
+                hrp.Velocity = Vector3.new(0,0,0) 
+                if flingOrigPos then hrp.CFrame = flingOrigPos flingOrigPos = nil end
+            end 
+        end 
+    end
+})
+
+FlingSection:AddToggle({
+    Title = "Fling All", 
+    Default = false, 
+    Callback = function(v) 
+        flingAll = v 
+        local hrp = Player.Character and Player.Character:FindFirstChild("HumanoidRootPart")
+        if v then
+            if hrp then flingOrigPos = hrp.CFrame end
+        else
+            if hrp then
+                hrp.RotVelocity = Vector3.new(0,0,0) 
+                hrp.Velocity = Vector3.new(0,0,0) 
+                if flingOrigPos then hrp.CFrame = flingOrigPos flingOrigPos = nil end
+            end
+        end
+    end
+})
+
+local Camera = workspace.CurrentCamera
+local FreeCamActive = false
+local FreeCamSpeed = 1
+local AutoSmoothEnabled = true
+local OriginalCamType = Camera.CameraType
+local rotX, rotY = 0, 0
+local moveVector = Vector3.new(0, 0, 0)
+local smoothedCFrame = Camera.CFrame
+
+local ControllerGui = Instance.new("ScreenGui")
+ControllerGui.Name = "XenonController"
+ControllerGui.Parent = game:GetService("CoreGui")
+ControllerGui.Enabled = false
+
+local Container = Instance.new("Frame", ControllerGui)
+Container.Size = UDim2.new(0, 180, 0, 120)
+Container.Position = UDim2.new(0.05, 0, 0.65, 0)
+Container.BackgroundTransparency = 1
+
+local function createCamBtn(name, pos, text)
+	local btn = Instance.new("TextButton", Container)
+	btn.Name = name
+	btn.Size = UDim2.new(0, 50, 0, 50)
+	btn.Position = pos
+	btn.Text = text
+	btn.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.BorderSizePixel = 0
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 18
+    local corner = Instance.new("UICorner", btn)
+    corner.CornerRadius = UDim.new(0, 8)
+    
+	btn.MouseButton1Down:Connect(function()
+		if name == "FWD" then moveVector = moveVector + Vector3.new(0, 0, -1)
+		elseif name == "BWD" then moveVector = moveVector + Vector3.new(0, 0, 1)
+		elseif name == "LFT" then moveVector = moveVector + Vector3.new(-1, 0, 0)
+		elseif name == "RGT" then moveVector = moveVector + Vector3.new(1, 0, 0)
+		elseif name == "UP" then moveVector = moveVector + Vector3.new(0, 1, 0)
+		elseif name == "DWN" then moveVector = moveVector + Vector3.new(0, -1, 0) end
+	end)
+	
+	btn.MouseButton1Up:Connect(function()
+		if name == "FWD" then moveVector = moveVector - Vector3.new(0, 0, -1)
+		elseif name == "BWD" then moveVector = moveVector - Vector3.new(0, 0, 1)
+		elseif name == "LFT" then moveVector = moveVector - Vector3.new(-1, 0, 0)
+		elseif name == "RGT" then moveVector = moveVector - Vector3.new(1, 0, 0)
+		elseif name == "UP" then moveVector = moveVector - Vector3.new(0, 1, 0)
+		elseif name == "DWN" then moveVector = moveVector - Vector3.new(0, -1, 0) end
+	end)
+end
+
+createCamBtn("FWD", UDim2.new(0.33, 0, 0, 0), "W")
+createCamBtn("BWD", UDim2.new(0.33, 0, 0.5, 0), "S")
+createCamBtn("LFT", UDim2.new(0, 0, 0.5, 0), "A")
+createCamBtn("RGT", UDim2.new(0.66, 0, 0.5, 0), "D")
+createCamBtn("UP", UDim2.new(1.1, 0, 0, 0), "↑")
+createCamBtn("DWN", UDim2.new(1.1, 0, 0.5, 0), "↓")
+
+UserInputService.InputBegan:Connect(function(input, gpe)
+	if FreeCamActive then
+		if input.KeyCode == Enum.KeyCode.W then moveVector = moveVector + Vector3.new(0, 0, -1) end
+		if input.KeyCode == Enum.KeyCode.S then moveVector = moveVector + Vector3.new(0, 0, 1) end
+		if input.KeyCode == Enum.KeyCode.A then moveVector = moveVector + Vector3.new(-1, 0, 0) end
+		if input.KeyCode == Enum.KeyCode.D then moveVector = moveVector + Vector3.new(1, 0, 0) end
+		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Up then moveVector = moveVector + Vector3.new(0, 1, 0) end
+		if input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.Down then moveVector = moveVector + Vector3.new(0, -1, 0) end
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input, gpe)
+	if FreeCamActive then
+		if input.KeyCode == Enum.KeyCode.W then moveVector = moveVector - Vector3.new(0, 0, -1) end
+		if input.KeyCode == Enum.KeyCode.S then moveVector = moveVector - Vector3.new(0, 0, 1) end
+		if input.KeyCode == Enum.KeyCode.A then moveVector = moveVector - Vector3.new(-1, 0, 0) end
+		if input.KeyCode == Enum.KeyCode.D then moveVector = moveVector - Vector3.new(1, 0, 0) end
+		if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Up then moveVector = moveVector - Vector3.new(0, 1, 0) end
+		if input.KeyCode == Enum.KeyCode.Q or input.KeyCode == Enum.KeyCode.Down then moveVector = moveVector - Vector3.new(0, -1, 0) end
+	end
+end)
+
+UserInputService.TouchMoved:Connect(function(touch, gpe)
+	if FreeCamActive then
+		local delta = touch.Delta
+		rotX = rotX - delta.X * 0.4
+		rotY = math.clamp(rotY - delta.Y * 0.4, -85, 85)
+	end
+end)
+
+local function UpdateFreeCam(dt)
+	if not FreeCamActive then return end
+	
+	local mouseDelta = UserInputService:GetMouseDelta()
+	if UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then
+		rotX = rotX - mouseDelta.X * 0.2
+		rotY = math.clamp(rotY - mouseDelta.Y * 0.2, -85, 85)
+	end
+
+	local look = CFrame.Angles(0, math.rad(rotX), 0) * CFrame.Angles(math.rad(rotY), 0, 0)
+	local worldMove = look:VectorToWorldSpace(moveVector)
+	
+	local targetCFrame = CFrame.new(smoothedCFrame.Position + (worldMove * FreeCamSpeed)) * look
+    
+    if AutoSmoothEnabled then
+	    smoothedCFrame = smoothedCFrame:Lerp(targetCFrame, 0.05)
+    else
+        smoothedCFrame = targetCFrame
+    end
+	Camera.CFrame = smoothedCFrame
+end
+
+FreeCamSection:AddToggle({
+    Title = "Enable Free Cam",
+    Default = false,
+    Callback = function(state)
+        FreeCamActive = state
+		ControllerGui.Enabled = state
+        if state then
+            OriginalCamType = Camera.CameraType
+            Camera.CameraType = Enum.CameraType.Scriptable
+			smoothedCFrame = Camera.CFrame
+			local rotX1, rotY1, rotZ1 = Camera.CFrame:ToEulerAnglesYXZ()
+			rotX, rotY = math.rad(rotX1), math.rad(rotY1)
+            RunService:BindToRenderStep("XenonFreeCam", Enum.RenderPriority.Camera.Value + 1, UpdateFreeCam)
+        else
+            RunService:UnbindFromRenderStep("XenonFreeCam")
+            Camera.CameraType = OriginalCamType or Enum.CameraType.Custom
+        end
+    end
+})
+
+FreeCamSection:AddSlider({
+    Title = "Cam Speed",
+    Min = 0.1,
+    Max = 10,
+    Increment = 0.1,
+    Default = 1,
+    Callback = function(v) FreeCamSpeed = v end
+})
+
+FreeCamSection:AddToggle({
+    Title = "Smooth Camera",
+    Default = true,
+    Callback = function(state) AutoSmoothEnabled = state end
+})
